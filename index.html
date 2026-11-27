@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магнит Доступный — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенная защита студенческого проекта, фирменно и аппетитно
+   IDEA: презентация как витрина магазина — красная секция «Доступно», куда хочется зайти
+   PICTURE: живые фото секции, ролик-прототип, раскрывающийся на весь экран
+   COLOUR and TYPE: красный Магнита #E4202A, тёплый молочный фон, Unbounded + Onest
+   LAYOUT: сцена 16:9 1600×900, масштабируется под окно, слайды листаются стрелками */
+:root{--red:#E4202A;--red2:#c4151f;--ink:#1E1A1A;--body:#4A3F3D;--mut:#7a6d6a;--bg:#FAF3EB;--card:#FFFDFB;--pink:#FCE4E0;--line:#EADFD6}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0f0b0b;overflow:hidden}
+body{font:20px/1.4 Onest,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;overflow:clip;border-radius:6px;box-shadow:0 30px 80px #0008}
+.s{position:absolute;inset:0;overflow:clip;padding:110px 100px 80px;opacity:0;visibility:hidden;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s;transform:translateX(60px) scale(.985)}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.s.prev{transform:translateX(-60px) scale(.985)}
+.brand{position:absolute;top:44px;left:100px;font:800 22px Unbounded,Arial,sans-serif;letter-spacing:1px;color:var(--red)}
+.pg{position:absolute;right:100px;bottom:40px;font:700 18px Onest,Arial,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:Unbounded,Arial,sans-serif;font-weight:800;line-height:1.06;text-wrap:balance}
+h2{font-size:50px;margin-bottom:14px}h2 b{color:var(--red);font-weight:800}
+.lead{font-size:22px;color:var(--body);max-width:640px}
+.card{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:0 1px 0 #0000000a,0 10px 30px #3c14140d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #3c14141f}
+.card.red{background:var(--red);color:#fff}.card.red p{color:#ffe1de}.card.pink{background:var(--pink)}
+.card h3{font-size:22px;margin-bottom:8px}.card p{font-size:17px;color:var(--body);line-height:1.4}
+.tag{display:inline-block;font:700 14px Onest,Arial,sans-serif;padding:5px 12px;border-radius:10px;background:var(--red);color:#fff;margin-bottom:12px}
+.a{opacity:0;transform:translateY(26px)}
+.on .a{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*110ms + 250ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0)*110ms + 250ms)}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+.rv{opacity:0;clip-path:inset(0 0 100% 0)}
+.on .rv{animation:rv 1.3s cubic-bezier(.65,0,.25,1) .2s forwards}
+@keyframes rv{to{opacity:1;clip-path:inset(0 0 0 0)}}
+.s2c h2{font-size:54px;line-height:1.15}.s2c .lead{font-size:21px}.s2c .card{min-height:165px;padding:24px 24px}.s2c .card h3{font-size:22px;margin-bottom:10px}.s2c .card p{font-size:17px}
+.photo{position:absolute;overflow:hidden;border-radius:28px;box-shadow:0 20px 50px #3c141426}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s ease-out}
+.on .photo img{transform:scale(1.0)}
+.blob{position:absolute;border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-22px) scale(1.06)}}
+/* cover */
+#s1{padding:0}#s1 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 10s ease-out}
+#s1.on .bg{transform:scale(1)}
+#s1 .txt{position:absolute;left:100px;top:230px;width:720px}
+#s1 h1{font-size:104px;white-space:nowrap}#s1 h1 span{color:var(--red);display:block}
+.pill{display:inline-block;font:600 19px Onest,Arial,sans-serif;padding:12px 26px;border-radius:40px;border:2px solid var(--red);margin-right:12px;margin-top:30px}
+.pill.f{background:var(--red);color:#fff}
+.names{position:absolute;left:100px;bottom:54px;font-size:18px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+/* video */
+.vwrap{position:absolute;left:100px;top:230px;width:900px;height:506px;border-radius:28px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 24px 60px #3c14143a;transition:all .9s cubic-bezier(.7,0,.2,1);z-index:5}
+.vwrap img,.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vwrap video{opacity:0;transition:opacity .5s}
+.vwrap.play video{opacity:1}
+.vwrap .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#000a);transition:opacity .5s}
+.vwrap.play .shade,.vwrap.play .pbtn,.vwrap.play .vcap{opacity:0;pointer-events:none}
+.pbtn{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .3s,opacity .4s}
+.pbtn::before,.pbtn::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff8;animation:ring 2s ease-out infinite}
+.pbtn::after{animation-delay:1s}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.8);opacity:0}}
+.pbtn svg{width:48px;height:48px;margin-left:8px}
+.vwrap:hover .pbtn{transform:scale(1.1)}
+.vcap{position:absolute;left:34px;bottom:28px;color:#fff;font:800 26px Unbounded,Arial,sans-serif;transition:opacity .4s}
+.vcap small{display:block;font:500 17px Onest,Arial,sans-serif;opacity:.8;margin-top:6px}
+.vwrap.full{left:-8px;top:-8px;width:1616px;height:916px;border-radius:0;cursor:default}
+.vclose{position:absolute;right:24px;top:24px;width:52px;height:52px;border-radius:50%;border:0;background:#fffe;color:var(--ink);font:700 26px Onest,Arial,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .5s;z-index:6}
+.vwrap.full .vclose{opacity:1;pointer-events:auto}
+.demo{position:absolute;left:1030px;top:230px;width:470px}
+.demo .it{padding:20px 0;border-bottom:1px solid var(--line)}
+.demo .it b{display:block;font:700 15px Unbounded,Arial,sans-serif;color:var(--red);margin-bottom:6px}
+/* steps */
+.track{position:relative;height:4px;background:var(--line);border-radius:4px;margin:54px 0 40px}
+.track i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--red);border-radius:4px;transition:width 1.6s cubic-bezier(.6,0,.2,1) .5s}
+.on .track i{width:100%}
+.dot{position:absolute;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--line);transition:all .4s}
+.on .dot{border-color:var(--red);background:var(--red)}
+.step .k{font:800 22px Unbounded,Arial,sans-serif;color:var(--mut);margin-bottom:14px}.step.last .k{color:var(--red)}
+.big{font:800 34px Unbounded,Arial,sans-serif;color:var(--red);margin:18px 0 6px}
+.stat{font:800 50px Unbounded,Arial,sans-serif;line-height:1}
+ol.sc{padding-left:24px}ol.sc li{margin-bottom:16px;font-size:19px;color:var(--body)}ol.sc b{color:var(--ink)}
+.res .foot{margin-top:auto;background:var(--red);color:#fff;border-radius:16px;padding:16px 18px}
+.res .foot small{display:block;font:600 14px Onest,Arial,sans-serif;color:#ffd2cc;margin-bottom:4px}
+.res{display:flex;flex-direction:column;min-height:430px}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--pink);display:grid;place-items:center;margin-bottom:16px;color:var(--red);font:800 26px Unbounded}
+.team .card{text-align:center;padding:30px 20px}
+.team img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid var(--red);margin-bottom:18px;transition:transform .5s}
+.team .card:hover img{transform:scale(1.06) rotate(-2deg)}
+.team h3{font-size:22px}.team .role{font:700 16px Onest,Arial,sans-serif;color:var(--red);margin:10px 0 6px}
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--red);transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:9}
+#nav .eo{display:none}body.editing #nav .eo{display:block}body.editing #nav{opacity:1}body.editing #ed{background:var(--red);color:#fff}
+body.editing [contenteditable]{outline:2px dashed #e4202a55;outline-offset:4px;border-radius:4px;cursor:text}body.editing [contenteditable]:focus{outline:2px solid var(--red);background:#fff8}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 15px Onest,Arial,sans-serif;padding:10px 18px;border-radius:20px;z-index:10;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}
+#nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#1e1a1acc;padding:8px 10px;border-radius:40px;z-index:9;opacity:.25;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:700 20px Onest,Arial,sans-serif;cursor:pointer}
+#nav button:focus-visible{outline:3px solid var(--red)}
+#nav span{color:#fff;font:600 15px Onest,Arial,sans-serif;min-width:64px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<section class="s" id="s1">
+  <img class="bg" src="cover.jpg" alt="Корзина с продуктами и контейнер готовой еды «М Кухня»">
+  <div class="blob" style="left:-90px;top:-120px;width:360px;height:360px;background:var(--pink)"></div>
+  <div class="blob" style="left:180px;top:40px;width:96px;height:96px;background:var(--red);animation-duration:7s"></div>
+  <div class="blob" style="left:-50px;top:170px;width:130px;height:130px;background:var(--red);border-radius:0 0 130px 0;animation-duration:11s"></div>
+  <div class="txt">
+    <h1 class="a">Магнит<span>Доступный</span></h1>
+    <p class="lead a" style="--d:1;margin-top:20px">MVP и план проверки секции «Доступно» в Магнит у дома</p>
+    <div class="a" style="--d:2"><span class="pill f">Описание MVP</span><span class="pill">План проверки</span></div>
+  </div>
+  <p class="names a" style="--d:3">Д. Сергеев · И. Гречин · С. Бармин · М. Жолобов</p>
+</section>
+
+<section class="s" id="s2">
+  <div class="brand">МАГНИТ</div>
+  <div class="photo rv" style="right:0;top:0;width:800px;height:900px;border-radius:48px 0 0 48px"><img src="section.jpg" alt="Секция «Доступно»"></div>
+  <div class="s2c" style="width:660px;margin-top:40px">
+    <h2 class="a">Одна секция —<br><b>ценность MVP</b></h2>
+    <p class="lead a" style="--d:1;margin-bottom:34px">Останавливаем отток в дискаунтеры и даём недорогую готовую еду у дома</p>
+    <div class="grid2">
+      <div class="card red a" style="--d:2;rotate:-2.2deg"><h3>Инициатива</h3><p>Секция «Доступно». База — «Моя Цена» и «М Кухня»</p></div>
+      <div class="card a" style="--d:3;rotate:1.8deg"><h3>Задача</h3><p>Улучшить трафик и поднять чек с помощью готовой еды</p></div>
+      <div class="card a" style="--d:4;rotate:-1.4deg"><h3>Ценность MVP</h3><p>Выгодно как в дискаунтере, но в 2 минутах от дома</p></div>
+      <div class="card pink a" style="--d:5;rotate:0.6deg"><h3 style="color:var(--red)">Фокус</h3><p>Проверяем понятность полки до вложений в 100 точек</p></div>
+    </div>
+  </div>
+  <div class="pg" style="right:auto;left:100px">2</div>
+</section>
+
+<section class="s" id="s3">
+  <div class="brand">МАГНИТ</div>
+  <div class="photo rv" style="left:100px;top:110px;width:560px;height:660px"><img src="section2.jpg" alt="Секция «Доступно» с витриной «М Кухня»"></div>
+  <div style="margin-left:610px">
+    <h2 class="a">MVP: <b>быстрый тест</b></h2>
+    <p class="lead a" style="--d:1;margin-bottom:30px">Проверяем работу в 1 точке до запуска полноценного пилота</p>
+    <div style="display:grid;gap:18px">
+      <div class="card a" style="--d:2"><h3>Аудитория и масштаб</h3><p>1 магазин «Магнит у дома», студенты и пенсионеры, тест на 1–2 недели, 20–30 базовых SKU</p></div>
+      <div class="card red a" style="--d:3"><h3>Ресурсы и условия</h3><p>Ограниченный маркетинг. Используем готовый холодильник, затраты 45–50 тыс. ₽ на стеллаж, вывеску и ценники</p></div>
+      <div class="card a" style="--d:4"><h3>Сравнение с полной инициативой</h3><p>Вместо 100 точек пилота (50 тыс. ₽ стеллаж + 20 тыс. ₽ запуск, эквайринг) тестируем 1 точку без маркетинга и покупки холодильника</p></div>
+    </div>
+  </div>
+  <div class="pg">3</div>
+</section>
+
+<section class="s" id="s4">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">Демонстрация <b>MVP</b></h2>
+  <div class="vwrap pop" id="vw" style="--d:1" role="button" tabindex="0" aria-label="Смотреть видео-прототип">
+    <img src="poster.jpg" alt="">
+    <video id="vid" src="video.mp4" preload="auto" playsinline></video>
+    <div class="shade"></div>
+    <div class="vcap">Видео-прототип секции «Доступно»<small>23 секунды</small></div>
+    <button class="vclose" id="vclose" aria-label="Закрыть видео">✕</button>
+  </div>
+  <div class="demo">
+    <p class="a" style="--d:2;font:800 22px Unbounded,Arial,sans-serif;margin-bottom:6px">Что показано в демо</p>
+    <div class="it a" style="--d:3"><b>01 · Сравнение путей</b>Путь клиента дискаунтера и клиента «Магнит у дома»</div>
+    <div class="it a" style="--d:4"><b>02 · Секция «Магнит Доступный»</b>Сама секция, её брендинг и цвета</div>
+    <div class="it a" style="--d:5"><b>03 · Сценарий покупки</b>Как покупатель берёт готовую еду в секции</div>
+  </div>
+  <div class="pg">4</div>
+</section>
+
+<section class="s" id="s5">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">CJM <b>пользователя</b></h2>
+  <div class="track"><i></i>
+    <span class="dot" style="left:0"></span><span class="dot" style="left:calc(33.3% - 12px);transition-delay:.9s"></span><span class="dot" style="left:calc(66.6% - 12px);transition-delay:1.4s"></span><span class="dot" style="right:0;transition-delay:1.9s"></span>
+  </div>
+  <div class="grid4">
+    <div class="step a" style="--d:2"><div class="k">Шаг 1</div><div class="card"><h3>Потребность</h3><p>Нужен недорогой ужин быстро и рядом с домом</p></div></div>
+    <div class="step a" style="--d:4"><div class="k">Шаг 2</div><div class="card"><h3>Привлечение</h3><p>Видит в картах, что «Магнит» у дома ближе дискаунтера</p></div></div>
+    <div class="step a" style="--d:6"><div class="k">Шаг 3</div><div class="card"><h3>Выбор и покупка</h3><p>Берёт готовую еду «М Кухня» и базовые товары «Моя Цена» за один визит</p></div></div>
+    <div class="step last a" style="--d:8"><div class="k">Шаг 4</div><div class="card red"><h3>Результат</h3><p>Ужин в 2 минутах от дома по цене дискаунтера</p></div></div>
+  </div>
+  <p class="a" style="--d:10;margin-top:60px;font-size:22px">В опросе проверяем: <b>понятен ли путь</b>, какие товары выбрали бы <span style="color:var(--red)">и не путают ли секцию с уценкой</span></p>
+  <div class="pg">5</div>
+</section>
+
+<section class="s" id="s6">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">Ключевые вопросы <b>и материал</b></h2>
+  <div class="grid4" style="margin-top:34px">
+    <div class="card a" style="--d:1;min-height:520px;display:flex;flex-direction:column"><span class="tag" style="align-self:start">01 Клиент</span><h3>О покупателе</h3><p>Замечают ли секцию и понимают ли обещание рациональной покупки?</p><div style="margin-top:auto"><div class="big">Доверие</div><p>Не путают ли «Магнит Доступный» с уценёнкой и некачественным товаром</p></div></div>
+    <div class="card a" style="--d:2;min-height:520px;display:flex;flex-direction:column"><span class="tag" style="align-self:start">02 Процесс</span><h3>О сценарии</h3><p>Удобно ли брать готовую еду и базу в одной зоне?</p><div style="margin-top:auto"><div class="big"><span data-n="1">1</span> визит</div><p>Нет ли замешательства при поиске полки, выборе еды с базой и на кассе</p></div></div>
+    <div class="card a" style="--d:3;min-height:520px;display:flex;flex-direction:column"><span class="tag" style="align-self:start">03 Экономика</span><h3>О ценности</h3><p>Какие из 20 SKU считываются как выгодные? Крючки: яйца 66 ₽, каша 85 ₽, слойка 29 ₽</p><div style="margin-top:auto"><div class="big">Маржа <span data-n="23.7">23,7</span>%</div><p>Еда 40% (маржа 30%, списания 8%), товары 24,8%, СТМ 50%, эквайринг 1,5%</p></div></div>
+    <div class="card a" style="--d:4;min-height:520px;display:flex;flex-direction:column"><span class="tag" style="align-self:start">04 Материал</span><h3>Что показываем</h3><p>Визуальный прототип секции для оценки участниками</p><div style="margin-top:auto"><div class="big"><span data-n="3">3</span> макета</div><p>Фото секции «Магнит Доступный», ценники и демо-ролик</p></div></div>
+  </div>
+  <div class="pg">6</div>
+</section>
+
+<section class="s" id="s7">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">План проверки: <b>метод и выборка</b></h2>
+  <div style="display:grid;grid-template-columns:1fr 440px;gap:24px;margin-top:30px">
+    <div class="card a" style="--d:1;padding:34px">
+      <p style="font:700 16px Unbounded,Arial,sans-serif;color:var(--mut);margin-bottom:18px">Метод и участники</p>
+      <h3>Метод проверки</h3><p style="margin-bottom:22px">Опрос с показом фото секции, ценников и демо-видео</p>
+      <h3>Кто участники</h3><p style="margin-bottom:28px">Покупатели «Магнит у дома», посетители дискаунтеров и покупатели готовой еды (студенты, работяги, пенсионеры)</p>
+      <p style="font:700 16px Unbounded,Arial,sans-serif;color:var(--mut);margin-bottom:18px;padding-top:22px;border-top:1px solid var(--line)">Рекрутинг, фиксация и резервный план</p>
+      <h3>Точки рекрутинга</h3><p style="margin-bottom:22px">Перехват у входа в 2–3 магазина «Магнит у дома» + локальные районные чаты</p>
+      <h3>Фиксация и резервный план</h3><p>Анкета/форма (профиль, материалы, ответы); при низком отклике — онлайн-опрос в районных чатах</p>
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="card red pop" style="--d:2"><div class="stat"><span data-n="15">15</span>–<span data-n="24">24</span> чел.</div><p style="margin-top:10px">фото секции, ценники и демо-видео</p></div>
+      <div class="card pop" style="--d:3"><div class="stat"><span data-n="3">3</span> группы</div><p style="margin-top:10px">по 5–8 анкет в каждом сегменте</p></div>
+      <div class="card pop" style="--d:4"><div class="stat" style="font-size:42px">Без запуска</div><p style="margin-top:10px">тест понятности и восприятия цен</p></div>
+    </div>
+  </div>
+  <div class="pg">7</div>
+</section>
+
+<section class="s" id="s8">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">Сценарий опроса, <b>роли и сроки</b></h2>
+  <div class="grid2" style="margin-top:34px;gap:24px">
+    <div class="card a" style="--d:1;padding:34px"><div style="display:flex;align-items:center;gap:14px;margin-bottom:22px"><div class="ico" style="margin:0">?</div><h3 style="margin:0">Сценарий опроса (5–7 мин)</h3></div>
+      <ol class="sc"><li><b>Текущий опыт:</b> как покупают готовую еду и дисконт-товары сейчас, какие есть трудности</li><li><b>Показ материалов:</b> фото секции «Доступно», ценники и демо-видео; оценка понятности и выгоды</li><li><b>Барьеры и выбор:</b> что смущает в «М Кухня» и выкладке, при каких условиях купят</li></ol></div>
+    <div class="card a" style="--d:2;padding:34px"><div style="display:flex;align-items:center;gap:14px;margin-bottom:22px"><div class="ico" style="margin:0;background:var(--red);color:#fff">✓</div><h3 style="margin:0">Роли, сроки и фиксация</h3></div>
+      <p style="margin-bottom:16px"><b style="color:var(--ink)">Роли:</b> составитель анкеты и материалов, модератор у точки и в чатах, аналитик ответов</p>
+      <p style="margin-bottom:12px"><b style="color:var(--ink)">Сроки (10 дней):</b></p>
+      <div style="display:flex;height:46px;border-radius:12px;overflow:hidden;margin-bottom:6px;font:700 15px Onest,Arial,sans-serif;color:#fff">
+        <div style="flex:2;background:#f3a59f;display:grid;place-items:center">1–2</div><div style="flex:5;background:var(--red);display:grid;place-items:center">3–7 сбор ответов</div><div style="flex:3;background:var(--ink);display:grid;place-items:center">8–10 выводы</div></div>
+      <p style="font-size:15px;margin-bottom:18px">анкета и визуалы · сбор · сводка</p>
+      <p><b style="color:var(--ink)">Фиксация:</b> форма опроса с номером и датой ответа, профилем участника, показанными материалами и таблицей выводов (без аудиозаписи)</p></div>
+  </div>
+  <div class="pg">8</div>
+</section>
+
+<section class="s" id="s9">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a" style="color:var(--red)">Результаты и границы вывода</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px">
+    <div class="card res a" style="--d:1"><div class="ico">!</div><h3>Путают с уценкой</h3><p>Больше половины опрошенных принимают секцию за уценку или не доверяют свежести еды</p><div class="foot"><small>Что делаем</small>Меняем вывеску и ценники до пилота</div></div>
+    <div class="card res a" style="--d:2"><div class="ico">■</div><h3>Не видят разницы с акцией</h3><p>Секция не кажется выгоднее обычных скидок в «Магните»</p><div class="foot"><small>Что делаем</small>Меняем набор товаров и цены</div></div>
+    <div class="card res a" style="--d:3"><div class="ico">◎</div><h3>Опрос не покажет продажи</h3><p>Опрос покажет, понятна ли секция и доверяют ли ей. Продажи и трафик он не покажет</p><div class="foot"><small>Следующий шаг</small>Продажи и чек проверяем на пилоте</div></div>
+  </div>
+  <div class="pg">9</div>
+</section>
+
+<section class="s team" id="s10">
+  <div class="brand">МАГНИТ</div>
+  <h2 class="a">Команда</h2>
+  <div class="grid4" style="margin-top:40px">
+    <div class="card pop" style="--d:1"><img src="sergeev.jpg" alt=""><h3>Дмитрий Сергеев</h3><p class="role">Лидер проекта</p><p>Подготовка анкеты, гайда и полевая фиксация</p></div>
+    <div class="card pop" style="--d:2"><img src="grechin.jpg" alt=""><h3>Илья Гречин</h3><p class="role">MVP и опросы</p><p>Архитектура MVP, макеты MVP и проведение опросов</p></div>
+    <div class="card pop" style="--d:3"><img src="barmin.jpg" alt=""><h3>Степан Бармин</h3><p class="role">Продукт и запуск</p><p>Состав SKU, условия запуска и границы выводов</p></div>
+    <div class="card pop" style="--d:4"><img src="zholobov.jpg" alt=""><h3>Макар Жолобов</h3><p class="role">Аналитика</p><p>Анализ ответов опроса</p></div>
+  </div>
+  <div class="pg">10</div>
+</section>
+
+</div>
+<div id="toast"></div>
+<div id="nav"><button id="prev" aria-label="Назад">‹</button><span id="cnt">1 / 10</span><button id="next" aria-label="Вперёд">›</button><button id="fs" aria-label="Во весь экран">⤢</button><button id="ed" aria-label="Редактировать текст" title="Редактировать текст">✎</button><button id="dl" class="eo" aria-label="Скачать HTML с правками" title="Скачать HTML с правками">⤓</button><button id="rs" class="eo" aria-label="Сбросить правки" title="Сбросить правки">↺</button></div>
+<script>
+{
+const stage=document.getElementById('stage'),S=[...document.querySelectorAll('.s')],bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+const vw=document.getElementById('vw'),vid=document.getElementById('vid');
+let cur=-1;
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='50% 50%'}
+function count(sec){sec.querySelectorAll('[data-n]').forEach(el=>{const t=parseFloat(el.dataset.n),dec=String(el.dataset.n).includes('.')?1:0,t0=performance.now()+500;const tick=now=>{const p=Math.min(Math.max((now-t0)/1100,0),1),e=1-Math.pow(1-p,3);el.textContent=(t*e).toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function closeVid(){vid.pause();vw.classList.remove('full','play')}
+let vt;function go(i){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;closeVid();clearTimeout(vt);if(S[i].id==='s4'&&!document.body.classList.contains('editing'))vt=setTimeout(openVid,2500);S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});cur=i;bar.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;count(S[i]);try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+function openVid(){if(vw.classList.contains('full'))return;vw.classList.add('full');setTimeout(()=>{vw.classList.add('play');vid.currentTime=0;vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})})},650)}
+vw.addEventListener('click',e=>{if(editing()&&e.target.isContentEditable)return;if(e.target.id==='vclose')return;openVid()});
+vw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openVid()}});
+document.getElementById('vclose').addEventListener('click',e=>{e.stopPropagation();closeVid()});
+vid.addEventListener('ended',()=>setTimeout(closeVid,600));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.isContentEditable){if(e.key==='Escape')setEdit(false);return}if(vw.classList.contains('full')){if(e.key==='Escape'){closeVid();return}if(e.key===' '){e.preventDefault();vid.paused?vid.play():vid.pause();return}}if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+stage.addEventListener('click',e=>{if(editing()||e.target.closest('.vwrap,#nav,a,button'))return;const r=stage.getBoundingClientRect();go(e.clientX>r.left+r.width/3?cur+1:cur-1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(document.body.classList.contains('editing')||tx===null||vw.classList.contains('full'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+
+const SEL='h1,h2,h3,p,li,.k,.tag,.stat,.big,.pill,.vcap,.it,.brand,.names,.pg,.role';
+const E=[...stage.querySelectorAll(SEL)].filter(el=>!el.parentElement.closest(SEL)),KEY='md-edits-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+E.forEach((el,i)=>{if(saved[i]!=null)el.innerHTML=saved[i]});
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const editing=()=>document.body.classList.contains('editing');
+function setEdit(on){document.body.classList.toggle('editing',on);E.forEach(el=>on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable'));if(on){clearTimeout(vt);closeVid();toast('Режим правки: кликните по тексту. Правки сохраняются в этом браузере')}else{document.activeElement&&document.activeElement.blur();toast('Правки сохранены')}}
+E.forEach((el,i)=>el.addEventListener('input',()=>{el.querySelectorAll('[data-n]').forEach(n=>n.removeAttribute('data-n'));saved[i]=el.innerHTML;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}));
+document.getElementById('ed').onclick=()=>setEdit(!editing());
+document.getElementById('rs').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+document.getElementById('dl').onclick=()=>{const d=document.documentElement.cloneNode(true);d.querySelector('body').classList.remove('editing');d.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));d.querySelectorAll('.s').forEach(x=>x.classList.remove('on','prev'));d.querySelector('#vw').classList.remove('full','play');d.querySelectorAll('[src]').forEach(x=>x.setAttribute('src',x.src));const st=d.querySelector('#stage');st.removeAttribute('style');d.querySelector('#toast').className='';const html='<!DOCTYPE html>\n'+d.outerHTML,fn='magnit-dostupny-mvp.html';if(DL){DL.save({filename:fn,data:html}).catch(()=>toast('Скачивание отменено'))}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;a.click()}};
+let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
+addEventListener('resize',fit);fit();
+const h=parseInt((location.hash||'').replace('#s',''));go(h>0?h-1:0);
+}
+</script>
+</body>
+</html>
